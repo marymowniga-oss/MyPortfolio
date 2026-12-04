@@ -1,0 +1,695 @@
+
+/* =================================
+   MARY MOWNIGA - PERSONAL PORTFOLIO
+   ================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f8f5ff;
+    color: #29243a;
+    line-height: 1.8;
+}
+
+/* =================================
+   NAVIGATION BAR
+   ================================= */
+
+.navbar {
+    width: 100%;
+    padding: 17px 6%;
+    background: #171326;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.navbar h2 {
+    color: #d5baff;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #e5b8ff;
+}
+
+/* =================================
+   HOME SECTION
+   ================================= */
+
+.hero {
+    background: linear-gradient(
+        135deg,
+        #100f20,
+        #30234b,
+        #62457e
+    );
+    color: white;
+    text-align: center;
+    padding: 90px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(5px);
+    pointer-events: none;
+}
+
+.hero::before {
+    width: 300px;
+    height: 300px;
+    background: #c5a7ff;
+    opacity: 0.12;
+    top: -100px;
+    left: -80px;
+}
+
+.hero::after {
+    width: 260px;
+    height: 260px;
+    background: #ffb6d5;
+    opacity: 0.12;
+    bottom: -100px;
+    right: -60px;
+}
+
+/* =================================
+   PROFILE PHOTO
+   ================================= */
+
+.profile-photo,
+.profile-img {
+    width: 175px;
+    height: 175px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #d9c5ff;
+    margin-bottom: 22px;
+    box-shadow: 0 0 30px rgba(197,167,255,0.4);
+    animation: floatPhoto 3s ease-in-out infinite;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.hero h2,
+.hero h3 {
+    color: #dfc9ff;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #eee6ff;
+    font-size: 17px;
+    margin-bottom: 28px;
+}
+
+/* =================================
+   PROFILE BUTTONS
+   ================================= */
+
+.profile-buttons,
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.profile-buttons a,
+.hero-buttons a {
+    text-decoration: none;
+    color: white;
+    border: 1px solid #d5baff;
+    padding: 11px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.35s ease;
+}
+
+.profile-buttons a:hover,
+.hero-buttons a:hover {
+    background: #d5baff;
+    color: #171326;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(197,167,255,0.3);
+}
+
+/* =================================
+   COMMON SECTIONS
+   ================================= */
+
+.section {
+    padding: 75px 10%;
+    text-align: center;
+}
+
+.section:nth-of-type(even) {
+    background: #ffffff;
+}
+
+.section h2 {
+    color: #7650a8;
+    font-size: 35px;
+    font-weight: 900;
+    margin-bottom: 32px;
+    letter-spacing: 1px;
+}
+
+/* =================================
+   CONTENT CARDS
+   ================================= */
+
+.card {
+    background: white;
+    padding: 35px;
+    margin: 22px auto;
+    max-width: 950px;
+    border-radius: 20px;
+    box-shadow: 0 8px 28px rgba(65,42,100,0.09);
+    border: 1px solid #eee5ff;
+    text-align: left;
+    transition: 0.35s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 32px rgba(65,42,100,0.15);
+}
+
+.card h3 {
+    color: #7650a8;
+    margin: 18px 0 10px;
+    font-size: 21px;
+}
+
+.card p {
+    margin-bottom: 13px;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #7046a8;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.card a:hover {
+    color: #bd5794;
+}
+
+/* =================================
+   TECHNICAL SKILLS
+   ================================= */
+
+.skills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 17px;
+}
+
+.skills span {
+    background: linear-gradient(
+        135deg,
+        #eadfff,
+        #ffe5f0
+    );
+    color: #55347e;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-weight: 700;
+    border: 1px solid #e5d3ff;
+    transition: 0.3s ease;
+}
+
+.skills span:hover {
+    transform: translateY(-6px) scale(1.05);
+    background: #d8c2ff;
+}
+
+/* =================================
+   PROJECTS
+   ================================= */
+
+#projects .card {
+    border-left: 5px solid #b58be8;
+}
+
+#projects .card h3 {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+#projects .card a {
+    padding: 9px 20px;
+    border-radius: 25px;
+    background: #7650a8;
+    color: white;
+    transition: 0.3s;
+}
+
+#projects .card a:hover {
+    background: #bd5794;
+    transform: translateY(-3px);
+}
+
+/* =================================
+   PREMIUM TEXT-ONLY CERTIFICATES
+   ================================= */
+
+#certificates {
+    background: linear-gradient(
+        135deg,
+        #f7f1ff,
+        #fff4fa
+    );
+}
+
+#certificates h2 {
+    color: #7650a8;
+    font-size: 36px;
+    font-weight: 900;
+}
+
+#certificates .description {
+    color: #756b83;
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+/* CERTIFICATE GRID */
+
+.certificate-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+}
+
+/* INDIVIDUAL CERTIFICATE BOX */
+
+.certificate-card {
+    position: relative;
+    background: white;
+    padding: 28px 20px;
+    border-radius: 20px;
+    border: 1px solid #eadcff;
+    box-shadow: 0 8px 25px rgba(77,49,111,0.10);
+    overflow: hidden;
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease;
+    text-align: center;
+}
+
+/* TOP DESIGN LINE */
+
+.certificate-card::before {
+    content: "";
+    display: block;
+    height: 5px;
+    background: linear-gradient(
+        90deg,
+        #7952b5,
+        #d58ac5,
+        #f2b5d1
+    );
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+/* HOVER EFFECT */
+
+.certificate-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 16px 35px rgba(77,49,111,0.18);
+}
+
+/* CERTIFICATE NAME */
+
+.certificate-card h3 {
+    color: #694494;
+    font-size: 18px;
+    font-weight: 800;
+    margin-top: 12px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+/* PLATFORM NAME */
+
+.certificate-card p {
+    color: #82768e;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+/* CERTIFICATE YEAR */
+
+.certificate-card span {
+    display: inline-block;
+    background: linear-gradient(
+        135deg,
+        #eadfff,
+        #ffe5f0
+    );
+    color: #694494;
+    padding: 7px 22px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 800;
+    border: 1px solid #e5d3ff;
+}
+
+/* =================================
+   CONTACT
+   ================================= */
+
+#contact .card {
+    border-left: 5px solid #bd91e5;
+}
+
+#contact .card p {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+#contact .card a {
+    color: #7650a8;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+#contact .card a:hover {
+    color: #bd5794;
+    text-decoration: underline;
+}
+
+/* =================================
+   FOOTER
+   ================================= */
+
+footer {
+    background: linear-gradient(
+        135deg,
+        #100f20,
+        #38264f
+    );
+    color: white;
+    text-align: center;
+    padding: 28px;
+}
+
+footer p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+/* =================================
+   ANIMATIONS
+   ================================= */
+
+@keyframes floatPhoto {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.reveal-section {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease,
+                transform 0.8s ease;
+}
+
+.reveal-section.show-section {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =================================
+   TABLET RESPONSIVE
+   ================================= */
+
+@media (max-width: 900px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .certificate-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+   ================================= */
+
+@media (max-width: 600px) {
+    .section {
+        padding: 50px 6%;
+    }
+
+    .hero {
+        padding: 65px 15px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero h2,
+    .hero h3 {
+        font-size: 18px;
+    }
+
+    .section h2 {
+        font-size: 27px;
+    }
+
+    .card {
+        padding: 23px;
+    }
+
+    .certificate-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .profile-photo,
+    .profile-img {
+        width: 145px;
+        height: 145px;
+    }
+}
+
+/* =================================
+   ACCESSIBILITY
+   ================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =================================
+   PROFILE PHOTO POSITION ADJUSTMENT
+   ================================= */
+
+.profile-photo,
+.profile-img {
+    object-position: center 35%;
+}
+
+/* MOBILE PROFILE PHOTO */
+
+@media (max-width: 600px) {
+    .profile-photo,
+    .profile-img {
+        object-position: center 35%;
+    }
+}
+
+/* =================================
+   CREATIVE ABOUT ME DESIGN
+   ================================= */
+
+#about {
+    background: linear-gradient(135deg, #f8f5ff, #fff4fa);
+}
+
+#about .about-card {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 45px;
+    text-align: left;
+    background: linear-gradient(135deg, #ffffff, #fcf8ff);
+    border: 1px solid #eadcff;
+    border-radius: 25px;
+    border-left: 6px solid #a77bd5;
+    box-shadow: 0 12px 35px rgba(77,49,111,0.10);
+    transition: 0.35s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+#about .about-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(77,49,111,0.15);
+}
+
+.about-label {
+    display: inline-block;
+    color: #7650a8;
+    background: #f0e6ff;
+    padding: 7px 18px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+#about .about-card h3 {
+    font-size: 29px;
+    color: #49315f;
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+#about .about-card h3 span {
+    color: #a05eb8;
+}
+
+#about .about-card .about-intro {
+    font-size: 18px;
+    font-weight: 600;
+    color: #80639c;
+    margin-bottom: 20px;
+}
+
+.about-divider {
+    width: 85px;
+    height: 4px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #7952b5, #e5a3cc);
+    margin: 20px 0 25px;
+}
+
+#about .about-card p {
+    color: #51475f;
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 17px;
+    text-align: justify;
+}
+
+.about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.about-tags span {
+    background: linear-gradient(135deg, #eadfff, #ffe5f0);
+    color: #694494;
+    border: 1px solid #e5d3ff;
+    border-radius: 25px;
+    padding: 9px 17px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.about-tags span:hover {
+    transform: translateY(-4px);
+    background: #d8c2ff;
+}
+
+@media (max-width: 600px) {
+    #about .about-card {
+        padding: 25px;
+    }
+
+    #about .about-card h3 {
+        font-size: 23px;
+    }
+
+    #about .about-card p {
+        font-size: 15px;
+    }
+
+    #about .about-card .about-intro {
+        font-size: 16px;
+    }
+}
+
+/* PROFILE PHOTO - HEAD POSITION */
+
+.profile-photo,
+.profile-img {
+    object-position: center 30%;
+}
+.profile-photo,
+.profile-img {
+    object-position: center 20%;
+}
